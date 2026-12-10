@@ -4,7 +4,7 @@
 
 `baton-panorama` is a connector for Baton built using the [Baton SDK](https://github.com/conductorone/baton-sdk). It works with Panorama XML API.
 
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Prerequisites
 
@@ -30,14 +30,13 @@ baton resources
 ## docker
 
 ```
-docker run --rm -v $(pwd):/out -e BATON_USERNAME=panorama_user BATON_PASSWORD=pass BATON_PANORAMA_URL=https://123.eu-central-1.compute.amazonaws.com ghcr.io/conductorone/baton-panorama:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
+docker run --rm -v $(pwd):/out -e BATON_USERNAME=panorama_user BATON_PASSWORD=pass BATON_PANORAMA_URL=https://123.eu-central-1.compute.amazonaws.com public.ecr.aws/conductorone/baton-panorama:latest -f "/out/sync.c1z"
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-panorama/cmd/baton-panorama@main
 
 BATON_USERNAME=panorama_user BATON_PASSWORD=pass BATON_PANORAMA_URL=https://123.eu-central-1.compute.amazonaws.com baton-panorama
